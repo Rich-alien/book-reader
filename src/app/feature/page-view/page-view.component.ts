@@ -9,12 +9,5 @@ import {FormsModule} from '@angular/forms';
   imports: [FormsModule],
 })
 export class PageViewComponent {
-
-  // private elementRef = inject(ElementRef);
-
   public page = input.required<PageModel>();
-
-  // getHostBounds(): DOMRect {
-  //   return this.elementRef.nativeElement.getBoundingClientRect();
-  // }
 }

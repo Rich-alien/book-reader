@@ -1,0 +1,30 @@
+.button {
+  cursor: pointer;
+  height: 36px;
+  min-width: 36px;
+  padding-inline: 14px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #374151;
+
+
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: .15s ease;
+
+  &:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+
+  &:active, &._active {
+    background-color: #1d4ed8;
+    color: #ffffff;
+  }
+}

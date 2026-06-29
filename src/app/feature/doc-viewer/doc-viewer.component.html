@@ -1,0 +1,20 @@
+@if (document(); as document) {
+  <div class="header">
+    <div class="header-title">{{ document?.name }}</div>
+    <app-button heading="Вывод док и аннот" (click)="print()">🖨</app-button>
+  </div>
+  <div class="wrapper">
+    <div class="canvas"
+         appAnnotationDraw
+         [style.transform]="'scale(' + scale() + ')'">
+      <div class="content">
+        @for (page of document?.pages; track page.number) {
+          <app-page-view class="page" [page]="page"/>
+        }
+      </div>
+      <app-annotation-list></app-annotation-list>
+    </div>
+  </div>
+  <app-scale class="scale-tools"></app-scale>
+  <app-annotation-tools class="annotation-tools"></app-annotation-tools>
+}

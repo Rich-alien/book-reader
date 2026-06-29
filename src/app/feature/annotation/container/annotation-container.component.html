@@ -1,0 +1,23 @@
+@let annotationValue = annotation();
+<div
+  class="annotation"
+  [style.left.px]="annotationValue.relativeX()"
+  [style.top.px]="annotationValue.relativeY()"
+  [style.width.px]="annotationValue.relativeWidth()"
+  [style.height.px]="annotationValue.relativeHeight()"
+>
+  <button
+    class="delete-btn"
+    (mousedown)="$event.stopPropagation()"
+    (click)="delete($event, annotationValue.id)"
+  >❌</button>
+  <div
+    class="content"
+    [appAnnotationMove]="annotationValue"
+  >
+    <ng-container
+      *ngComponentOutlet="annotationComponent();
+                          inputs: { annotation: annotationValue }">
+    </ng-container>
+  </div>
+</div>
